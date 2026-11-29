@@ -1,0 +1,64 @@
+{{ with where (partialCached "timeline/events.html" .) "url" .RelPermalink }}
+{{ $sorted := sort . "date" }}
+{{ $dates := slice }}
+{{ range $sorted }}{{ $dates = $dates | append .date }}{{ end }}
+
+{{ partial "timeline/colors.html" . }}
+<style>
+  .show-history { --line: #566174; --bg: var(--bulma-body-background-color, #222831); }
+  .show-history-scroll { overflow-x: auto; }
+  .show-history-scroll::-webkit-scrollbar { height: 8px; }
+  .show-history-scroll::-webkit-scrollbar-track { background: rgba(86, 97, 116, .25); border-radius: 999px; }
+  .show-history-scroll::-webkit-scrollbar-thumb { background: #566174; border-radius: 999px; }
+  .show-history-scroll::-webkit-scrollbar-thumb:hover, .show-history-scroll::-webkit-scrollbar-thumb:active { background: #6ecff5; }
+  {{/* Chrome drops the rounded rules above if these standard properties apply to it too */}}
+  @supports not selector(::-webkit-scrollbar) {
+    .show-history-scroll { scrollbar-width: thin; scrollbar-color: #566174 rgba(86, 97, 116, .25); }
+  }
+  .show-history ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(11rem, 1fr); list-style: none; margin: 0; padding: 0 0 .75rem; }
+  .show-history-point { --dot: var(--line); position: relative; padding: 1.75rem .5rem 0; text-align: center; }
+  .show-history-point::before { content: ""; position: absolute; top: .55rem; left: 0; right: 0; height: 2px; background: var(--line); }
+  .show-history-point:first-child::before { left: 50%; }
+  .show-history-point:last-child::before { right: 50%; }
+  .show-history-point::after { content: ""; position: absolute; top: calc(.55rem - 6px); left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 4px var(--bg); }
+  .show-history-event { margin-top: .5rem; }
+  .show-history .show-history-event .tag { background: var(--dot); color: #0a0b0c; }
+  @media screen and (max-width: 768px) {
+    .show-history ol { display: block; }
+    .show-history-point { padding: 0 0 1.25rem 2rem; text-align: left; }
+    .show-history-point::before, .show-history-point:first-child::before, .show-history-point:last-child::before { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
+    .show-history-point:first-child::before { top: .55rem; }
+    .show-history-point:last-child::before { bottom: auto; height: .55rem; }
+    .show-history-point:only-child::before { display: none; }
+    .show-history-point::after { left: 0; top: calc(.75rem - 7px); }
+  }
+</style>
+<section class="show-history container p-4">
+  <h2 class="subtitle has-text-centered-mobile" id="show-history-title">Show history</h2>
+  <div class="show-history-scroll" tabindex="0" role="region" aria-labelledby="show-history-title">
+    <ol>
+      {{ range uniq $dates }}
+        {{ $date := . }}
+        {{ $day := where $sorted "date" $date }}
+        {{/* most significant first: it colours the point's dot */}}
+        {{ $ranked := slice }}
+        {{ range $type := slice "moved" "end" "start" "break" "return" "host-join" "host-leave" "note" }}
+          {{ range where $day "type" $type }}{{ $ranked = $ranked | append . }}{{ end }}
+        {{ end }}
+        <li class="show-history-point" data-type="{{ (index $ranked 0).type }}">
+          <time class="has-text-weight-bold" datetime="{{ $date }}">{{ (time.AsTime $date).Format "Jan 2, 2006" }}</time>
+          {{ range $ranked }}
+            <div class="show-history-event" data-type="{{ .type }}"{{ with .host }} data-host="{{ . }}"{{ end }}>
+              <span class="tag">{{ .label }}</span>
+              <div class="is-size-7 mt-1">
+                {{ if .hostName }}<a href="{{ .hostURL }}">{{ .hostName }}</a>, {{ end }}{{ .text }}
+                {{ with .newURL }}(<a href="{{ . }}" target="_blank" rel="noopener">show website</a>){{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+{{ end }}

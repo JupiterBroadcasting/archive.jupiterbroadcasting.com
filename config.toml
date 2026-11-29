@@ -273,6 +273,12 @@ title = 'Jupiter Broadcasting Archive'
         parent = "people"
 
 [[Menu.Main]]
+    name = "Timeline"
+    identifier = "timeline"
+    url = "/timeline/"
+    weight = 85
+
+[[Menu.Main]]
     name = "Current Shows"
     identifier = "ext-current-shows"
     url = "https://www.jupiterbroadcasting.com/show/"

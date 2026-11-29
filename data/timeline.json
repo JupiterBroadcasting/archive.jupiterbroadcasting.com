@@ -1,0 +1,27 @@
+{
+  "current_shows": [
+    { "slug": "jupiter-extras", "title": "Jupiter EXTRAS", "start": "2019-08-08" },
+    { "slug": "linux-unplugged", "title": "LINUX Unplugged", "start": "2013-08-12", "hosts": ["chris", "wes"] },
+    { "slug": "the-launch", "title": "The Launch 🚀", "start": "2024-01-15", "hosts": ["chris"] },
+    { "slug": "this-week-in-bitcoin", "title": "This Week in Bitcoin", "start": "2024-02-29", "hosts": ["chris"] }
+  ],
+  "moved_shows": [
+    { "show": "ask-noah-show", "url": "https://podcast.asknoahshow.com" },
+    { "show": "bsd-now", "url": "https://www.bsdnow.tv" },
+    { "show": "coder-radio", "url": "https://coder.show" },
+    { "show": "unfilter", "until": "2024-02-25" }
+  ],
+  "hidden_host_leaves": ["coder-radio/michael"],
+  "events": [
+    { "date": "2020-03-19", "show": "unfilter", "text": "Comes out of retirement with episode 291, outside Jupiter Broadcasting" },
+
+    { "date": "2018-06-27", "show": "linux-unplugged", "type": "host-join", "host": "brent", "text": "first episode as host" },
+    { "date": "2019-05-14", "show": "linux-unplugged", "type": "host-join", "host": "chzbacon", "text": "first episode as host" },
+    { "date": "2021-04-06", "show": "linux-unplugged", "type": "host-leave", "host": "chzbacon", "text": "last episode as host" },
+    { "date": "2021-10-19", "show": "linux-unplugged", "type": "note", "host": "brent", "text": "on nearly every episode from here" },
+
+    { "date": "2024-03-05", "show": "the-launch", "type": "break", "text": "On a break after episode 8" },
+    { "date": "2025-02-12", "show": "the-launch", "type": "return", "text": "Back with episode 9" },
+    { "date": "2025-02-12", "show": "the-launch", "type": "host-join", "host": "angela-fisher", "text": "first episode as host" }
+  ]
+}
