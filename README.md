@@ -24,6 +24,11 @@ The nav links back to the main site for current shows, live and membership.
 
 `/timeline/` works out each archive show's first and last episode, breaks (60+ days between consecutively numbered
 episodes) and host changes (hosts with 10+ episodes, or half of a show shorter than 20) from the episodes.
+
+Each archive show page shows the same events for that show, under "Show history". This needs a jb-hugo-theme whose
+show page calls `partial "show/history.html"`; with an older theme the section is left out and
+`test/e2e/test_show_history.py` fails.
+
 Everything else goes in `data/timeline.json`:
 
 ```json
