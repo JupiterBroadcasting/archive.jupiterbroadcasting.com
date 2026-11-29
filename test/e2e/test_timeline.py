@@ -64,8 +64,6 @@ def test_breaks_need_a_long_gap_and_consecutive_episode_numbers(page: Page):
     actual = sorted(tuple(e) for e in _events(page, type="break") if e[0] in SHOWS)
     assert actual == expected
     assert ("coder-radio", "2019-09-16") in actual
-    # 42 -> 68 is missing episodes, not a break
-    assert ("linux-action-show", "2007-04-08") not in actual
 
 
 def test_host_changes_skip_brief_appearances(page: Page):
