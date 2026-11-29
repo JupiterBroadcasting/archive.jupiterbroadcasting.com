@@ -7,7 +7,7 @@
 {{ $events := slice }}
 {{ $shows := dict }}
 {{ $moved := dict }}
-{{ range hugo.Data.timeline.moved_shows }}{{ $moved = merge $moved (dict .show .) }}{{ end }}
+{{ range hugo.Data.timeline.moved_shows }}{{ $moved = merge $moved (dict .show .url) }}{{ end }}
 
 {{ range (site.GetPage "/show").Sections }}
   {{ $slug := path.Base .RelPermalink }}
@@ -64,9 +64,7 @@
     {{ $events = $events | append (merge $show (dict "date" $first "type" "start" "label" "Show starts" "text" $startText)) }}
     {{ $end := dict "date" $last "type" "end" "label" "Last episode" "text" "Last episode in the archive" }}
     {{ with index $moved $slug }}
-      {{ $after := "is still running outside Jupiter Broadcasting" }}
-      {{ with .until }}{{ $after = printf "continued outside Jupiter Broadcasting until %s" ((time.AsTime .).Format "January 2006") }}{{ end }}
-      {{ $end = merge $end (dict "type" "moved" "label" "Left JB" "text" (printf "Last episode in the archive. The show %s" $after) "newURL" .url) }}
+      {{ $end = merge $end (dict "type" "moved" "label" "Left JB" "text" "Last episode in the archive. The show is still running outside Jupiter Broadcasting" "newURL" .) }}
     {{ end }}
     {{ $events = $events | append (merge $show $end) }}
   {{ end }}
