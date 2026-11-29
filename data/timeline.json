@@ -8,10 +8,12 @@
   "moved_shows": [
     { "show": "ask-noah-show", "url": "https://podcast.asknoahshow.com" },
     { "show": "bsd-now", "url": "https://www.bsdnow.tv" },
-    { "show": "coder-radio", "url": "https://coder.show" }
+    { "show": "coder-radio", "url": "https://coder.show" },
+    { "show": "unfilter", "until": "2024-02-25" }
   ],
+  "hidden_host_leaves": ["coder-radio/michael"],
   "events": [
-    { "date": "2020-03-19", "show": "unfilter", "text": "Comes out of retirement with episode 291. Its feed runs to episode 380 (February 2024); those episodes are not in this archive" },
+    { "date": "2020-03-19", "show": "unfilter", "text": "Comes out of retirement with episode 291, outside Jupiter Broadcasting" },
 
     { "date": "2018-06-27", "show": "linux-unplugged", "type": "host-join", "host": "brent", "text": "first episode as host" },
     { "date": "2019-05-14", "show": "linux-unplugged", "type": "host-join", "host": "chzbacon", "text": "first episode as host" },

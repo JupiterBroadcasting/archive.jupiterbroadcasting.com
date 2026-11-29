@@ -45,12 +45,17 @@ def test_every_archive_show_has_first_and_last_episode(page: Page):
 
 def test_shows_that_left_jb_are_marked_separately(page: Page):
     shows = sorted(show for show, _ in _events(page, type="moved"))
-    assert shows == ["ask-noah-show", "bsd-now", "coder-radio"]
+    assert shows == ["ask-noah-show", "bsd-now", "coder-radio", "unfilter"]
     for moved in CURATED["moved_shows"]:
         row = page.locator(f'.timeline-event[data-type="moved"][data-show="{moved["show"]}"]')
         expect(row.locator(".tag")).to_have_text("Left JB")
-        expect(row.locator(f'a[href="{moved["url"]}"]')).to_have_count(1)
-        expect(row).to_contain_text("still running outside Jupiter Broadcasting")
+        expect(row.get_by_text("show website")).to_have_count(1 if "url" in moved else 0)
+        if "url" in moved:
+            expect(row.locator(f'a[href="{moved["url"]}"]')).to_have_count(1)
+        if "until" not in moved:
+            expect(row).to_contain_text("still running outside Jupiter Broadcasting")
+    unfilter = page.locator('.timeline-event[data-type="moved"][data-show="unfilter"]')
+    expect(unfilter).to_contain_text("later returned outside Jupiter Broadcasting and ran until February 2024")
 
 
 def test_breaks_need_a_long_gap_and_consecutive_episode_numbers(page: Page):
@@ -74,6 +79,9 @@ def test_host_changes_skip_brief_appearances(page: Page):
     assert _events(page, type="host-leave", show="techsnap", host="wes") == []
     # 3 episodes of 300
     assert _events(page, show="linux-action-news", host="drew-devore") == []
+    # hidden in data/timeline.json: Michael only missed the closing announcement, which wasn't a real episode
+    assert _events(page, type="host-leave", show="coder-radio", host="michael") == []
+    assert len(_events(page, type="host-leave", show="coder-radio", host="wes")) == 1
 
 
 def test_events_are_in_date_order_under_their_year(page: Page):

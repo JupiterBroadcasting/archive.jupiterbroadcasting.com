@@ -7,7 +7,7 @@
 {{ $events := slice }}
 {{ $shows := dict }}
 {{ $moved := dict }}
-{{ range hugo.Data.timeline.moved_shows }}{{ $moved = merge $moved (dict .show .url) }}{{ end }}
+{{ range hugo.Data.timeline.moved_shows }}{{ $moved = merge $moved (dict .show .) }}{{ end }}
 
 {{ range (site.GetPage "/show").Sections }}
   {{ $slug := path.Base .RelPermalink }}
@@ -53,7 +53,7 @@
         {{ else }}
           {{ $events = $events | append (merge $show $person (dict "date" $joined "type" "host-join" "label" "Host joins" "text" "first episode as host")) }}
         {{ end }}
-        {{ if lt $left $last }}
+        {{ if and (lt $left $last) (not (in hugo.Data.timeline.hidden_host_leaves (printf "%s/%s" $slug $host))) }}
           {{ $events = $events | append (merge $show $person (dict "date" $left "type" "host-leave" "label" "Host leaves" "text" "last episode as host")) }}
         {{ end }}
       {{ end }}
@@ -64,7 +64,9 @@
     {{ $events = $events | append (merge $show (dict "date" $first "type" "start" "label" "Show starts" "text" $startText)) }}
     {{ $end := dict "date" $last "type" "end" "label" "Last episode" "text" "Last episode in the archive" }}
     {{ with index $moved $slug }}
-      {{ $end = merge $end (dict "type" "moved" "label" "Left JB" "text" "Last episode in the archive. The show is still running outside Jupiter Broadcasting" "newURL" .) }}
+      {{ $after := "is still running outside Jupiter Broadcasting" }}
+      {{ with .until }}{{ $after = printf "later returned outside Jupiter Broadcasting and ran until %s" ((time.AsTime .).Format "January 2006") }}{{ end }}
+      {{ $end = merge $end (dict "type" "moved" "label" "Left JB" "text" (printf "Last episode in the archive. The show %s" $after) "newURL" .url) }}
     {{ end }}
     {{ $events = $events | append (merge $show $end) }}
   {{ end }}
