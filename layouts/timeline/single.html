@@ -1,0 +1,132 @@
+{{ define "main" }}
+{{ $names := dict }}
+{{ range where site.RegularPages "Section" "people" }}
+  {{ if .Params.username }}{{ $names = merge $names (dict .Params.username .Title) }}{{ end }}
+{{ end }}
+
+{{ $events := slice }}
+{{ $shows := dict }}
+{{ $moved := dict }}
+{{ range hugo.Data.timeline.moved_shows }}{{ $moved = merge $moved (dict .show .) }}{{ end }}
+
+{{ range (site.GetPage "/show").Sections }}
+  {{ $slug := path.Base .RelPermalink }}
+  {{ $show := dict "show" $slug "title" .Title "url" .RelPermalink }}
+  {{ $shows = merge $shows (dict $slug $show) }}
+  {{ $episodes := (where .RegularPages "Type" "episode").ByDate }}
+  {{ with $episodes }}
+    {{ $first := (index . 0).Date.Format "2006-01-02" }}
+    {{ $last := (index . (sub (len .) 1)).Date.Format "2006-01-02" }}
+
+    {{/* gaps with jumping episode numbers are episodes missing from the archive, not breaks */}}
+    {{ $prev := false }}
+    {{ range $episodes }}
+      {{ $date := .Date.Format "2006-01-02" }}
+      {{ $number := string .Params.episode }}
+      {{ with $prev }}
+        {{ $days := div ((time.AsTime $date).Sub (time.AsTime .date)).Hours 24 }}
+        {{ if and (ge $days 60) (findRE `^\d+$` .number) (findRE `^\d+$` $number) }}
+          {{ if eq (int $number) (add (int .number) 1) }}
+            {{ $text := printf "Break after episode %s, back on %s" .number ((time.AsTime $date).Format "January 2, 2006") }}
+            {{ $events = $events | append (merge $show (dict "date" .date "type" "break" "label" "Break" "text" $text)) }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ $prev = dict "date" $date "number" $number }}
+    {{ end }}
+
+    {{/* brief appearances aren't host changes: 10 episodes, or half of a show shorter than 20 */}}
+    {{ $min := 10 }}
+    {{ if lt (len $episodes) 20 }}{{ $min = div (len $episodes) 2 }}{{ end }}
+    {{ $hosts := slice }}
+    {{ range $episodes }}{{ with .Params.hosts }}{{ $hosts = $hosts | append . }}{{ end }}{{ end }}
+    {{ $original := slice }}
+    {{ range $host := uniq $hosts }}
+      {{ $hosted := where $episodes "Params.hosts" "intersect" (slice $host) }}
+      {{ if ge (len $hosted) $min }}
+        {{ $name := index $names $host | default $host }}
+        {{ $joined := (index $hosted 0).Date.Format "2006-01-02" }}
+        {{ $left := (index $hosted (sub (len $hosted) 1)).Date.Format "2006-01-02" }}
+        {{ $person := dict "host" $host "hostURL" (printf "/hosts/%s/" $host) "hostName" $name }}
+        {{ if eq $joined $first }}
+          {{ $original = $original | append $name }}
+        {{ else }}
+          {{ $events = $events | append (merge $show $person (dict "date" $joined "type" "host-join" "label" "Host joins" "text" "first episode as host")) }}
+        {{ end }}
+        {{ if lt $left $last }}
+          {{ $events = $events | append (merge $show $person (dict "date" $left "type" "host-leave" "label" "Host leaves" "text" "last episode as host")) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+
+    {{ $startText := "First episode in the archive" }}
+    {{ with $original }}{{ $startText = printf "%s, hosted by %s" $startText (delimit (sort .) ", " " and ") }}{{ end }}
+    {{ $events = $events | append (merge $show (dict "date" $first "type" "start" "label" "Show starts" "text" $startText)) }}
+    {{ $end := dict "date" $last "type" "end" "label" "Last episode" "text" "Last episode in the archive" }}
+    {{ with index $moved $slug }}
+      {{ $after := "is still running outside Jupiter Broadcasting" }}
+      {{ with .until }}{{ $after = printf "continued outside Jupiter Broadcasting until %s" ((time.AsTime .).Format "January 2006") }}{{ end }}
+      {{ $end = merge $end (dict "type" "moved" "label" "Left JB" "text" (printf "Last episode in the archive. The show %s" $after) "newURL" .url) }}
+    {{ end }}
+    {{ $events = $events | append (merge $show $end) }}
+  {{ end }}
+{{ end }}
+
+{{ $curated := hugo.Data.timeline }}
+{{ range $curated.moved_shows }}
+  {{ if not (index $shows .show) }}{{ errorf "data/timeline.json: unknown show %q" .show }}{{ end }}
+{{ end }}
+{{ range $curated.current_shows }}
+  {{ $show := dict "show" .slug "title" .title "url" (printf "%sshow/%s/" site.Params.footer.logo.url .slug) }}
+  {{ $shows = merge $shows (dict .slug $show) }}
+  {{ if .start }}
+    {{ $date := (time.AsTime .start).Format "2006-01-02" }}
+    {{ $text := "Still running on jupiterbroadcasting.com" }}
+    {{ with .hosts }}
+      {{ $original := slice }}
+      {{ range . }}{{ $original = $original | append (index $names . | default .) }}{{ end }}
+      {{ $text = printf "%s, first hosted by %s" $text (delimit $original ", " " and ") }}
+    {{ end }}
+    {{ $events = $events | append (merge $show (dict "date" $date "type" "start" "label" "Show starts" "text" $text)) }}
+  {{ end }}
+{{ end }}
+{{ $labels := dict "note" "Note" "break" "Break" "host-join" "Host joins" "host-leave" "Host leaves" }}
+{{ range $curated.events }}
+  {{ $show := index $shows .show }}
+  {{ if not $show }}{{ errorf "data/timeline.json: unknown show %q" .show }}{{ end }}
+  {{ $type := .type | default "note" }}
+  {{ $label := index $labels $type }}
+  {{ if not $label }}{{ errorf "data/timeline.json: unknown event type %q" $type }}{{ end }}
+  {{ $date := (time.AsTime .date).Format "2006-01-02" }}
+  {{ $event := dict "date" $date "type" $type "label" $label "text" .text }}
+  {{ with .host }}
+    {{ $event = merge $event (dict "host" . "hostURL" (printf "/hosts/%s/" .) "hostName" (index $names . | default .)) }}
+  {{ end }}
+  {{ $events = $events | append (merge $show $event) }}
+{{ end }}
+
+<div class="container p-4">
+  <h1 class="title">{{ .Title }}</h1>
+  <div class="content">{{ .Content }}</div>
+
+  {{ $sorted := sort $events "date" }}
+  {{ $years := slice }}
+  {{ range $sorted }}{{ $years = $years | append (substr .date 0 4) }}{{ end }}
+  {{ range $year := uniq $years }}
+    <section class="timeline-year mb-6">
+      <h2 class="title is-4">{{ $year }}</h2>
+      <ul>
+        {{ range where $sorted "date" "like" (printf "^%s" $year) }}
+          <li class="timeline-event mb-2" data-show="{{ .show }}" data-type="{{ .type }}"{{ with .host }} data-host="{{ . }}"{{ end }}>
+            <time datetime="{{ .date }}">{{ (time.AsTime .date).Format "Jan 2" }}</time>
+            <span class="tag mx-2{{ if eq .type "moved" }} is-warning{{ end }}">{{ .label }}</span>
+            <a href="{{ .url }}"><strong>{{ .title }}</strong></a>:
+            {{ if .hostName }}<a href="{{ .hostURL }}">{{ .hostName }}</a>, {{ end }}{{ .text }}
+            {{ with .newURL }}(<a href="{{ . }}" target="_blank" rel="noopener">show website</a>){{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

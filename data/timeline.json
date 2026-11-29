@@ -1,0 +1,31 @@
+{
+  "current_shows": [
+    { "slug": "jupiter-extras", "title": "Jupiter EXTRAS", "start": "2019-08-08" },
+    { "slug": "linux-unplugged", "title": "LINUX Unplugged", "start": "2013-08-12", "hosts": ["chris", "wes"] },
+    { "slug": "the-launch", "title": "The Launch 🚀", "start": "2024-01-15", "hosts": ["chris"] },
+    { "slug": "this-week-in-bitcoin", "title": "This Week in Bitcoin", "start": "2024-02-29", "hosts": ["chris"] }
+  ],
+  "moved_shows": [
+    { "show": "ask-noah-show", "url": "https://podcast.asknoahshow.com" },
+    { "show": "bsd-now", "url": "https://www.bsdnow.tv" },
+    { "show": "coder-radio", "url": "https://coder.show" },
+    { "show": "unfilter", "until": "2024-02-25" }
+  ],
+  "events": [
+    { "date": "2018-06-27", "show": "linux-unplugged", "type": "host-join", "host": "brent", "text": "first episode as host" },
+    { "date": "2019-05-14", "show": "linux-unplugged", "type": "host-join", "host": "chzbacon", "text": "first episode as host" },
+    { "date": "2021-04-06", "show": "linux-unplugged", "type": "host-leave", "host": "chzbacon", "text": "last episode as host" },
+    { "date": "2021-10-19", "show": "linux-unplugged", "type": "note", "host": "brent", "text": "on nearly every episode from here" },
+
+    { "date": "2024-03-05", "show": "the-launch", "type": "break", "text": "Break after episode 8, back on February 12, 2025" },
+    { "date": "2025-02-12", "show": "the-launch", "type": "host-join", "host": "angela-fisher", "text": "first episode as host" },
+
+    { "date": "2020-07-24", "show": "jupiter-extras", "type": "break", "text": "Break after episode 75, back on October 5, 2021" },
+    { "date": "2021-10-05", "show": "jupiter-extras", "type": "break", "text": "Break after episode 76, back on December 6, 2021" },
+    { "date": "2022-04-04", "show": "jupiter-extras", "type": "break", "text": "Break after episode 85, back on June 19, 2022" },
+    { "date": "2022-07-10", "show": "jupiter-extras", "type": "break", "text": "Break after episode 87, back on January 8, 2024" },
+    { "date": "2024-01-09", "show": "jupiter-extras", "type": "break", "text": "Break after episode 89, back on April 5, 2024" },
+    { "date": "2024-04-13", "show": "jupiter-extras", "type": "break", "text": "Break after episode 92, back on April 26, 2025" },
+    { "date": "2025-04-26", "show": "jupiter-extras", "type": "break", "text": "Break after episode 93, back on October 2, 2026" }
+  ]
+}

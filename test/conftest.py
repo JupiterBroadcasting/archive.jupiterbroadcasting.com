@@ -161,6 +161,7 @@ def expected_dropdowns() -> List[Dict[str,str]]:
 @fixture
 def expect_nav_items() -> List[Dict[str,str]]:
     return [
+        {'title': 'Timeline', 'href': '/timeline/'},
         {'title': 'Current Shows', 'href': 'https://www.jupiterbroadcasting.com/show/'},
         {'title': 'Live', 'href': 'https://www.jupiterbroadcasting.com/live/'},
         {'title': 'Membership', 'href': 'https://www.jupiterbroadcasting.com/membership/'},
