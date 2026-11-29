@@ -6,7 +6,7 @@ date = "2014-07-15T20:45:40-08:00"
 draft = false
 categories = ["SciByte"]
 show = "scibyte"
-hosts = ["chris","heather"]
+hosts = ["chris","heather","jeremy"]
 
 type = "show"
 active = false

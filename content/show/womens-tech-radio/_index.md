@@ -6,7 +6,7 @@ date = "2016-04-13T08:06:11-08:00"
 draft = false
 categories = ["Women's Tech Radio"]
 show = "womens-tech-radio"
-hosts = ["angela-fisher"]
+hosts = ["angela-fisher","paige"]
 
 type = "show"
 active = false
