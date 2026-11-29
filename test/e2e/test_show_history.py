@@ -4,7 +4,7 @@ Needs a jb-hugo-theme that calls partial "show/history.html" from the show page 
 from collections import Counter
 
 from pytest import mark
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page, Playwright, expect
 
 from test_timeline import SHOWS
 
@@ -92,6 +92,24 @@ def test_long_history_scrolls_inside_itself_on_desktop(page: Page):
     expect(scroller).to_have_attribute("tabindex", "0")
     assert scroller.evaluate("e => e.scrollWidth > e.clientWidth")
     assert _no_page_overflow(page)
+
+
+def test_scrollbar_is_a_slim_styled_bar(playwright: Playwright, base_url: str):
+    # Playwright hides scrollbars by default, which would leave nothing to measure
+    browser = playwright.chromium.launch(ignore_default_args=["--hide-scrollbars"])
+    page = browser.new_page(base_url=base_url, viewport={"width": 1300, "height": 900})
+    page.goto("/show/linux-action-show/")
+    assert page.locator(".show-history-scroll").evaluate("e => e.offsetHeight - e.clientHeight") == 8
+    browser.close()
+
+    # Firefox has no ::-webkit-scrollbar, so it needs the standard properties
+    browser = playwright.firefox.launch()
+    page = browser.new_page(base_url=base_url)
+    page.goto("/show/linux-action-show/")
+    # headless Firefox reports scrollbar-width "none" for everything, so only the colour can be checked
+    colour = page.locator(".show-history-scroll").evaluate("e => getComputedStyle(e).scrollbarColor")
+    assert colour.startswith("rgb(86, 97, 116)")
+    browser.close()
 
 
 def test_short_history_is_one_row_that_fits(page: Page):

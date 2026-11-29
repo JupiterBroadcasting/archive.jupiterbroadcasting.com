@@ -7,6 +7,14 @@
 <style>
   .show-history { --line: #566174; --bg: var(--bulma-body-background-color, #222831); }
   .show-history-scroll { overflow-x: auto; }
+  .show-history-scroll::-webkit-scrollbar { height: 8px; }
+  .show-history-scroll::-webkit-scrollbar-track { background: rgba(86, 97, 116, .25); border-radius: 999px; }
+  .show-history-scroll::-webkit-scrollbar-thumb { background: #566174; border-radius: 999px; }
+  .show-history-scroll::-webkit-scrollbar-thumb:hover, .show-history-scroll::-webkit-scrollbar-thumb:active { background: #6ecff5; }
+  {{/* Chrome drops the rounded rules above if these standard properties apply to it too */}}
+  @supports not selector(::-webkit-scrollbar) {
+    .show-history-scroll { scrollbar-width: thin; scrollbar-color: #566174 rgba(86, 97, 116, .25); }
+  }
   .show-history ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(11rem, 1fr); list-style: none; margin: 0; padding: 0 0 .75rem; }
   .show-history-point { --dot: var(--line); position: relative; padding: 1.75rem .5rem 0; text-align: center; }
   .show-history-point::before { content: ""; position: absolute; top: .55rem; left: 0; right: 0; height: 2px; background: var(--line); }
