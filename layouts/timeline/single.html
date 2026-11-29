@@ -62,7 +62,7 @@
     {{ $startText := "First episode in the archive" }}
     {{ with $original }}{{ $startText = printf "%s, hosted by %s" $startText (delimit (sort .) ", " " and ") }}{{ end }}
     {{ $events = $events | append (merge $show (dict "date" $first "type" "start" "label" "Show starts" "text" $startText)) }}
-    {{ $end := dict "date" $last "type" "end" "label" "Last episode" "text" "Last episode in the archive" }}
+    {{ $end := dict "date" $last "type" "end" "label" "Show ends" "text" "Last episode in the archive" }}
     {{ with index $moved $slug }}
       {{ $after := "is still running outside Jupiter Broadcasting" }}
       {{ with .until }}{{ $after = printf "later returned outside Jupiter Broadcasting and ran until %s" ((time.AsTime .).Format "January 2006") }}{{ end }}
@@ -117,12 +117,14 @@
   .timeline-event::after { top: calc(.7rem - 6px); right: -7px; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 4px var(--bg); }
   .timeline-event:nth-child(even)::before { right: auto; left: 0; }
   .timeline-event:nth-child(even)::after { right: auto; left: -7px; }
-  .timeline-event .tag { margin-left: .5rem; border: 1px solid var(--dot); }
+  .timeline .timeline-event .tag { margin-left: .5rem; background: var(--dot); color: #0a0b0c; }
   .timeline-event[data-type="start"] { --dot: #48c78e; }
   .timeline-event[data-type="return"] { --dot: #2dd4bf; }
   .timeline-event[data-type="break"] { --dot: #ffb70f; }
   .timeline-event[data-type="host-join"], .timeline-event[data-type="host-leave"] { --dot: #6ecff5; }
-  .timeline-event[data-type="end"], .timeline-event[data-type="moved"] { --dot: #ff6685; }
+  .timeline-event[data-type="end"] { --dot: #ff6685; }
+  .timeline-event[data-type="moved"] { --dot: #ed6f26; }
+  .timeline-event[data-type="note"] { --dot: #b8c2d1; }
   @media screen and (max-width: 768px) {
     .timeline::before { left: 6px; }
     .timeline-year h2.title { margin-left: 0; }
@@ -147,7 +149,7 @@
             <li class="timeline-event" data-show="{{ .show }}" data-type="{{ .type }}"{{ with .host }} data-host="{{ . }}"{{ end }}>
               <div>
                 <time datetime="{{ .date }}">{{ (time.AsTime .date).Format "Jan 2" }}</time>
-                <span class="tag{{ if eq .type "moved" }} is-warning{{ end }}">{{ .label }}</span>
+                <span class="tag">{{ .label }}</span>
               </div>
               <div><a href="{{ .url }}"><strong>{{ .title }}</strong></a></div>
               <div>

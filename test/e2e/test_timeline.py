@@ -74,6 +74,24 @@ def test_breaks_need_a_long_gap_and_consecutive_episode_numbers(page: Page):
     assert ["coder-radio", "2020-08-25"] in _events(page, type="return")
 
 
+def test_end_of_a_show_is_labelled_show_ends(page: Page):
+    labels = page.locator('.timeline-event[data-type="end"] .tag').all_inner_texts()
+    assert labels and set(labels) == {"Show ends"}
+
+
+def test_every_chip_is_filled_with_its_dot_colour(page: Page):
+    chips = page.locator(".timeline-event").evaluate_all(
+        """els => els.map(e => [
+            e.dataset.type,
+            getComputedStyle(e.querySelector('.tag')).backgroundColor,
+            getComputedStyle(e, '::after').backgroundColor,
+            getComputedStyle(e.querySelector('.tag')).color,
+        ])"""
+    )
+    assert {(kind, chip) for kind, chip, dot, _ in chips if chip != dot} == set()
+    assert {text for *_, text in chips} == {"rgb(10, 11, 12)"}
+
+
 def test_events_alternate_around_a_central_line_and_stack_on_mobile(page: Page):
     events = page.locator(".timeline-year").filter(has=page.get_by_role("heading", name="2009")).locator(".timeline-event")
 
