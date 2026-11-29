@@ -46,6 +46,7 @@ Everything else goes in `data/timeline.json`:
 - `moved_shows`: archive shows that left Jupiter Broadcasting and are still running. Their last episode is marked
   "Left JB" and links to `url`.
 - Current show events are a snapshot of the main-site episodes (through November 2026) and don't update themselves.
+- Jupiter EXTRAS is a special case: it publishes irregularly, so it gets no breaks.
 
 ## Development
 

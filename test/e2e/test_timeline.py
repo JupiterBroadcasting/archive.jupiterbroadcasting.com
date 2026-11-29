@@ -102,6 +102,8 @@ def test_curated_current_shows_and_events(page: Page):
 
 def test_current_show_history(page: Page):
     assert _events(page, type="break", show="the-launch") == [["the-launch", "2024-03-05"]]
+    # a special case: it publishes irregularly, so its long gaps aren't breaks
+    assert _events(page, type="break", show="jupiter-extras") == []
     assert _events(page, type="host-join", show="the-launch", host="angela-fisher") == [["the-launch", "2025-02-12"]]
     row = page.locator('.timeline-event[data-type="host-leave"][data-show="linux-unplugged"][data-host="chzbacon"]')
     expect(row.locator('a[href="/hosts/chzbacon/"]')).to_have_text("chzbacon")

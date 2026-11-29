@@ -19,14 +19,6 @@
     { "date": "2021-10-19", "show": "linux-unplugged", "type": "note", "host": "brent", "text": "on nearly every episode from here" },
 
     { "date": "2024-03-05", "show": "the-launch", "type": "break", "text": "Break after episode 8, back on February 12, 2025" },
-    { "date": "2025-02-12", "show": "the-launch", "type": "host-join", "host": "angela-fisher", "text": "first episode as host" },
-
-    { "date": "2020-07-24", "show": "jupiter-extras", "type": "break", "text": "Break after episode 75, back on October 5, 2021" },
-    { "date": "2021-10-05", "show": "jupiter-extras", "type": "break", "text": "Break after episode 76, back on December 6, 2021" },
-    { "date": "2022-04-04", "show": "jupiter-extras", "type": "break", "text": "Break after episode 85, back on June 19, 2022" },
-    { "date": "2022-07-10", "show": "jupiter-extras", "type": "break", "text": "Break after episode 87, back on January 8, 2024" },
-    { "date": "2024-01-09", "show": "jupiter-extras", "type": "break", "text": "Break after episode 89, back on April 5, 2024" },
-    { "date": "2024-04-13", "show": "jupiter-extras", "type": "break", "text": "Break after episode 92, back on April 26, 2025" },
-    { "date": "2025-04-26", "show": "jupiter-extras", "type": "break", "text": "Break after episode 93, back on October 2, 2026" }
+    { "date": "2025-02-12", "show": "the-launch", "type": "host-join", "host": "angela-fisher", "text": "first episode as host" }
   ]
 }
