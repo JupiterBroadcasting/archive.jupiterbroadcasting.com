@@ -41,8 +41,8 @@ Everything else goes in `data/timeline.json`:
 - `current_shows`: shows still on the main site. `slug` is the show's folder name there. A blank `start` hides the
   start event. Optional `hosts` lists the original hosts by username.
 - `events`: anything the archive's episodes can't show, such as renames, spin-offs, the reason a show ended, or current
-  show history. `show` is an archive or current-show slug. `type` is `note` (default), `break`, `host-join` or
-  `host-leave`; add `host` (username) to link a person. An unknown slug or type, or a bad date, fails the build.
+  show history. `show` is an archive or current-show slug. `type` is `note` (default), `break`, `return`,
+  `host-join` or `host-leave` (a break needs two entries: `break` and `return`); add `host` (username) to link a person. An unknown slug or type, or a bad date, fails the build.
 - `moved_shows`: archive shows that carried on outside Jupiter Broadcasting. Their last episode is marked "Left JB".
   `url` (optional) links to the show's website. For a show that came back and has since stopped, add `until`, the date
   of its last episode elsewhere.

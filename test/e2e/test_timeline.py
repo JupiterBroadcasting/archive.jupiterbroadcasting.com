@@ -59,16 +59,33 @@ def test_shows_that_left_jb_are_marked_separately(page: Page):
 
 
 def test_breaks_need_a_long_gap_and_consecutive_episode_numbers(page: Page):
-    expected = sorted(
-        (slug, a_date)
+    gaps = [
+        (slug, a_date, b_date)
         for slug, eps in SHOWS.items()
         for (a_date, a), (b_date, b) in zip(eps, eps[1:])
         if (date.fromisoformat(b_date) - date.fromisoformat(a_date)).days >= 60
         and a.isdigit() and b.isdigit() and int(b) == int(a) + 1
-    )
-    actual = sorted(tuple(e) for e in _events(page, type="break") if e[0] in SHOWS)
-    assert actual == expected
-    assert ("coder-radio", "2019-09-16") in actual
+    ]
+    # the start of a break and the return are separate entries, each on its own date
+    for kind, index in (("break", 1), ("return", 2)):
+        actual = sorted(tuple(e) for e in _events(page, type=kind) if e[0] in SHOWS)
+        assert actual == sorted((gap[0], gap[index]) for gap in gaps)
+    assert ["coder-radio", "2019-09-16"] in _events(page, type="break")
+    assert ["coder-radio", "2020-08-25"] in _events(page, type="return")
+
+
+def test_events_alternate_around_a_central_line_and_stack_on_mobile(page: Page):
+    events = page.locator(".timeline-year").filter(has=page.get_by_role("heading", name="2009")).locator(".timeline-event")
+
+    page.set_viewport_size({"width": 1300, "height": 900})
+    first, second = events.nth(0).bounding_box(), events.nth(1).bounding_box()
+    assert abs((first["x"] + first["width"]) - second["x"]) < 2, "neighbours sit on opposite sides of the line"
+    assert second["y"] > first["y"], "reading order stays top to bottom"
+
+    page.set_viewport_size({"width": 390, "height": 800})
+    first, second = events.nth(0).bounding_box(), events.nth(1).bounding_box()
+    assert first["x"] == second["x"]
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 
 
 def test_host_changes_skip_brief_appearances(page: Page):
@@ -110,6 +127,7 @@ def test_curated_current_shows_and_events(page: Page):
 
 def test_current_show_history(page: Page):
     assert _events(page, type="break", show="the-launch") == [["the-launch", "2024-03-05"]]
+    assert _events(page, type="return", show="the-launch") == [["the-launch", "2025-02-12"]]
     # a special case: it publishes irregularly, so its long gaps aren't breaks
     assert _events(page, type="break", show="jupiter-extras") == []
     assert _events(page, type="host-join", show="the-launch", host="angela-fisher") == [["the-launch", "2025-02-12"]]

@@ -20,7 +20,8 @@
     { "date": "2021-04-06", "show": "linux-unplugged", "type": "host-leave", "host": "chzbacon", "text": "last episode as host" },
     { "date": "2021-10-19", "show": "linux-unplugged", "type": "note", "host": "brent", "text": "on nearly every episode from here" },
 
-    { "date": "2024-03-05", "show": "the-launch", "type": "break", "text": "Break after episode 8, back on February 12, 2025" },
+    { "date": "2024-03-05", "show": "the-launch", "type": "break", "text": "On a break after episode 8" },
+    { "date": "2025-02-12", "show": "the-launch", "type": "return", "text": "Back with episode 9" },
     { "date": "2025-02-12", "show": "the-launch", "type": "host-join", "host": "angela-fisher", "text": "first episode as host" }
   ]
 }
