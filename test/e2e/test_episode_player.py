@@ -29,7 +29,13 @@ def test_video_only_episode_has_no_mp3_link(page: Page):
     expect(links.get_by_role("link", name="Video", exact=True)).to_have_attribute("href", LAS_MP4)
 
 
+def test_native_audio_player_plays_archive_org_audio(page: Page):
+    page.goto("/show/linux-action-show/9/")
+    expect(page.locator("audio.episode-player source")).to_have_attribute(
+        "src", "https://archive.org/download/LinuxActionShowArchive01/LinuxActionShowEP009.mp3")
+
+
 def test_no_player_or_mp3_link_without_media(page: Page):
-    page.goto("/show/linux-action-show/13/")
+    page.goto("/show/beer-is-tasty/1/")
     expect(page.locator("#pv-embed-player, .episode-player")).to_have_count(0)
     expect(page.locator(".download-links").get_by_role("link", name="MP3", exact=True)).to_have_count(0)
