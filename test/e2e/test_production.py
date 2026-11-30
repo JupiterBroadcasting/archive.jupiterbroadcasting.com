@@ -81,3 +81,17 @@ def test_llms_txt_describes_the_archive(api_request_context: APIRequestContext):
 def test_home_feed_is_limited(api_request_context: APIRequestContext):
     items = ET.fromstring(_text(api_request_context, "/index.xml")).findall("channel/item")
     assert 0 < len(items) <= 100, f"{len(items)} items"
+
+
+def test_garbled_episode_link_removed(api_request_context: APIRequestContext):
+    text = _text(api_request_context, "/show/coder-radio/21/")
+    assert "Surface released" in text
+    assert "146397/home-assistant" not in text
+
+
+def test_docker_build_ignores_local_hugo_output():
+    """
+    Hugo doesn't empty public/, so a local one would put stale pages in the production image
+    """
+    ignored = (REPO / ".dockerignore").read_text().splitlines() if (REPO / ".dockerignore").exists() else []
+    assert {"public", "resources/_gen"} <= set(ignored)
