@@ -1,0 +1,3 @@
+# Local Hugo output: the build does not empty public/, so these would ship stale pages
+public
+resources/_gen
