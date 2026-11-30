@@ -1,9 +1,14 @@
 baseURL = 'https://archive.jupiterbroadcasting.com/'
 locale = 'en-us'
 title = 'Jupiter Broadcasting Archive'
+enableRobotsTXT = true
 
 [pagination]
   pagerSize = 12
+
+# nothing new gets published here, and the full home feed was 17 MB
+[services.rss]
+  limit = 100
 
 [module]
   # Shared theme (layouts, assets, fonts, favicons, logos)
