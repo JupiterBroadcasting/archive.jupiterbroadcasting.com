@@ -2,17 +2,14 @@
 
 Every episode of the retired Jupiter Broadcasting shows (`active = false`): Linux Action Show, TechSNAP, BSD Now,
 Coder Radio, Linux Action News, Self-Hosted, Unfilter, and 21 more. Current shows live in
-[jupiterbroadcasting.com](https://github.com/goodwinlabs/jupiterbroadcasting.com), which 301s every old
+[jupiterbroadcasting.com](https://github.com/JupiterBroadcasting/jupiterbroadcasting.com), which 301s every old
 `/show/<retired-show>/…` URL here.
-
-> Proof of concept in the `goodwinlabs` forks. Upstream, replace `goodwinlabs` with `JupiterBroadcasting` in `go.mod`,
-> `config.toml` and the workflows.
 
 ## How it's put together
 
 | Piece | Where it comes from |
 |---|---|
-| Layouts, CSS/JS, fonts, favicons, logos | [jb-hugo-theme](https://github.com/goodwinlabs/jb-hugo-theme), a Hugo Module (pinned in `go.mod`) |
+| Layouts, CSS/JS, fonts, favicons, logos | [jb-hugo-theme](https://github.com/JupiterBroadcasting/jb-hugo-theme), a Hugo Module (pinned in `go.mod`) |
 | Shows, episodes, show art, sponsors they mention | This repo (`content/show/`, `static/images/shows/`, `content/sponsors/`) |
 | People pages and avatars | This repo (`content/people/`, `static/images/{people,hosts,guests}`), copied from the main site |
 
@@ -83,5 +80,5 @@ CI (`.github/workflows/e2e.yml`) runs the suite against the production nginx con
 - All PRs merge into `develop`; Render builds previews. Production ships from `main` through a `develop → main`
   release PR.
 - The theme pin is updated by hand, in a PR into `develop`: run
-  `hugo mod get github.com/goodwinlabs/jb-hugo-theme@<commit>`, then `hugo mod tidy`.
+  `hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@<commit>`, then `hugo mod tidy`.
 - The theme pin in a release is the exact commit previewed on `develop`.

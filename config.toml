@@ -8,12 +8,12 @@ title = 'Jupiter Broadcasting Archive'
 [module]
   # Shared theme (layouts, assets, fonts, favicons, logos)
   [[module.imports]]
-    path = "github.com/goodwinlabs/jb-hugo-theme"
+    path = "github.com/JupiterBroadcasting/jb-hugo-theme"
 
 [params]
   description = "The archive of retired Jupiter Broadcasting shows: Linux Action Show, TechSNAP, BSD Now, Coder Radio, Unfilter and more."
   keywords = "Jupiter Broadcasting, archive, Linux Action Show, TechSNAP, BSD Now, Coder Radio, Unfilter, Linux Action News, Self-Hosted, podcast"
-  github_repo = "https://github.com/goodwinlabs/archive.jupiterbroadcasting.com"
+  github_repo = "https://github.com/JupiterBroadcasting/archive.jupiterbroadcasting.com"
   # The archive has no membership page; Support goes to the main site
   support_url = "https://www.jupiterbroadcasting.com/membership/"
   # Home slider and /show/ list retired shows
@@ -344,7 +344,7 @@ title = 'Jupiter Broadcasting Archive'
 [[Menu.FooterRight]]
     name = "GitHub Issues"
     identifier = "ext-github"
-    url = "https://github.com/goodwinlabs/archive.jupiterbroadcasting.com/issues"
+    url = "https://github.com/JupiterBroadcasting/archive.jupiterbroadcasting.com/issues"
     weight =-200
 
 [[Menu.FooterRight]]

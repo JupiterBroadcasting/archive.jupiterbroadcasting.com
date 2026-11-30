@@ -4,7 +4,7 @@ help:
 		@echo "Help for using this Makefile"
 		@echo
 		@echo "For detailed help about this project please visit:"
-		@echo "https://github.com/goodwinlabs/archive.jupiterbroadcasting.com"
+		@echo "https://github.com/JupiterBroadcasting/archive.jupiterbroadcasting.com"
 		@echo
 		@echo "------------------------------------------------------------------"
 		@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort  | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m - %s\n", $$1, $$2}'
@@ -16,7 +16,7 @@ dev: dev-build ## Run the development hugo container
 	docker run --rm -it -v "$${PWD}":/app -w /app -p $${HOST_IP:-127.0.0.1}:1313:1313 jb_hugo:latest
 
 THEME_DIR ?= ../jb-hugo-theme
-THEME_MODULE := github.com/goodwinlabs/jb-hugo-theme
+THEME_MODULE := github.com/JupiterBroadcasting/jb-hugo-theme
 # mounts the parent folder so the sibling theme checkout is visible inside the container
 DEV_THEME_RUN = docker run --rm -it -v "$$(cd .. && pwd)":/work -w /work/$(notdir $(CURDIR)) \
 	-e HUGO_MODULE_REPLACEMENTS="$(THEME_MODULE) -> /work/$(notdir $(abspath $(THEME_DIR)))" \

@@ -1,5 +1,5 @@
-module github.com/goodwinlabs/archive.jupiterbroadcasting.com
+module github.com/JupiterBroadcasting/archive.jupiterbroadcasting.com
 
 go 1.22
 
-require github.com/goodwinlabs/jb-hugo-theme v0.0.0-20261130012027-d40da145d44c // indirect
+require github.com/JupiterBroadcasting/jb-hugo-theme v0.0.0-20261130014602-9289a261bde6 // indirect
