@@ -57,20 +57,17 @@ Everything else goes in `data/timeline.json`:
 
 Requires Docker. Hugo fetches the modules on first run (Go is in the Hugo image).
 
-    make dev          # serve with the theme pinned in go.mod
-    make dev-theme    # serve against ../jb-hugo-theme with live reload (THEME_DIR to override)
+    make setup        # once: clone the theme if missing, build the containers
+    make dev          # serve with hot reload, using the theme pinned in go.mod
+    make dev-theme    # same, using your local theme checkout
 
-Clone the theme next to this repo for `make dev-theme`:
-
-```text
-jb-hugo-theme/
-jupiterbroadcasting.com/
-archive.jupiterbroadcasting.com/
-```
+`make setup` and `make dev-theme` clone [jb-hugo-theme](https://github.com/JupiterBroadcasting/jb-hugo-theme) to
+`../jb-hugo-theme` if it isn't there. An existing checkout is never updated or changed. Set `THEME_DIR` to use
+another location. Run `make` to list every command.
 
 ## Tests
 
-    make dev-tests    # terminal 1: serve with every page pre-rendered
+    make dev          # terminal 1
     make tests        # terminal 2
 
 CI (`.github/workflows/e2e.yml`) runs the suite against the production nginx container.
