@@ -2,8 +2,7 @@
 
 Every episode of the retired Jupiter Broadcasting shows (`active = false`): Linux Action Show, TechSNAP, BSD Now,
 Coder Radio, Linux Action News, Self-Hosted, Unfilter, and 21 more. Current shows live in
-[jupiterbroadcasting.com](https://github.com/JupiterBroadcasting/jupiterbroadcasting.com), which 301s every old
-`/show/<retired-show>/…` URL here.
+[jupiterbroadcasting.com](https://github.com/JupiterBroadcasting/jupiterbroadcasting.com).
 
 ## How it's put together
 
@@ -74,8 +73,22 @@ CI (`.github/workflows/e2e.yml`) runs the suite against the production nginx con
 
 ## Updates and releases
 
-- All PRs merge into `develop`; Render builds previews. Production ships from `main` through a `develop → main`
-  release PR.
+- All PRs merge into `develop`; Render deploys `develop` and builds previews. `render.yaml` tells search engines not
+  to index them (remove that header if Render ever serves production).
 - The theme pin is updated by hand, in a PR into `develop`: run
   `hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@<commit>`, then `hugo mod tidy`.
 - The theme pin in a release is the exact commit previewed on `develop`.
+
+## Production (not set up yet)
+
+Nothing deploys to `archive.jupiterbroadcasting.com` yet. Releases are meant to go `develop → main` once it does.
+
+- `docker build .` makes the production image: nginx serving the built site on port 80. TLS belongs in the proxy in
+  front of it. The image sets no cache or security headers.
+- Analytics goes to the theme's Plausible server under the domain `archive.jupiterbroadcasting.com`, which needs adding
+  there.
+- Once the archive is live:
+  - The main site needs 301s for every old `/show/<retired-show>/…` URL.
+  - Coder Radio, Linux Action News, Office Hours and Self-Hosted are also still in the main site's repo, and some of
+    their files differ from the copies here. Reconcile them before removing either copy.
+  - The old copy at `archive.jupiterbroadcasting.net` can be redirected or shut down.
