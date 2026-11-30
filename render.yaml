@@ -15,4 +15,4 @@ services:
     envVars:
       # the main site's Render deploy: nav links, Support button and footer logo point here (build.sh)
       - key: MAIN_URL
-        value: https://test-jb-main.onrender.com
+        value: https://jupiterbroadcasting.com
