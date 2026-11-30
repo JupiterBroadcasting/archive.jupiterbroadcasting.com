@@ -12,6 +12,11 @@ services:
     staticPublishPath: public/
     previews:
       generation: automatic
+    # develop and previews must not compete with production in search results; drop this if Render ever serves production
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
     envVars:
       # the main site's Render deploy: nav links, Support button and footer logo point here (build.sh)
       - key: MAIN_URL
