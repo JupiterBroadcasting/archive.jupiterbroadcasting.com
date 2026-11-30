@@ -16,11 +16,11 @@ header_image = "/images/shows/office-hours.png"
 podverse_podcast_id = "GLuztlxs0-"
 
 [links.support]
-  url = "/membership"
+  url = "https://www.jupiterbroadcasting.com/membership/"
 [links.shownotes]
   url="https://www.officehours.hair"
 [links.email]
-  url="/contact"
+  url="https://www.jupiterbroadcasting.com/contact/"
 [links.twitter]
   url="https://twitter.com/ChrisLAS"
 [links.youtube]

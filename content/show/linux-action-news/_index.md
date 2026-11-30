@@ -17,7 +17,7 @@ podverse_podcast_id = "haAiVbD1N9"
 
 
 [links.support]
-  url = "/membership"
+  url = "https://www.jupiterbroadcasting.com/membership/"
 [links.twitter]
   url = "https://twitter.com/linuxactionnews"
 [links.email]
