@@ -5,7 +5,7 @@
 services:
   - type: web
     runtime: static
-    name: test-jb-archive
+    name: jb-archive
     branch: develop
     autoDeployTrigger: commit
     buildCommand: bash build.sh
