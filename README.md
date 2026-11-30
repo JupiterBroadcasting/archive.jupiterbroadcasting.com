@@ -82,6 +82,6 @@ CI (`.github/workflows/e2e.yml`) runs the suite against the production nginx con
 
 - All PRs merge into `develop`; Render builds previews. Production ships from `main` through a `develop → main`
   release PR.
-- `.github/workflows/theme-bump.yml` pins the newest theme `develop` commit and opens a PR into
-  `develop`: on `repository_dispatch` from the theme repo, hourly, or by hand.
+- The theme pin is updated by hand, in a PR into `develop`: run
+  `hugo mod get github.com/goodwinlabs/jb-hugo-theme@<commit>`, then `hugo mod tidy`.
 - The theme pin in a release is the exact commit previewed on `develop`.
