@@ -21,4 +21,6 @@ RUN sed -i 's/#error_page/error_page/' /etc/nginx/conf.d/default.conf
 # episodes.json need no override: stock mime.types already serve .txt as
 # text/plain and .json as application/json.)
 RUN sed -i '/listen  /i\    location ~ \\.md$ { root /usr/share/nginx/html; default_type text/markdown; }' /etc/nginx/conf.d/default.conf
+# TLS ends at the proxy, so nginx's absolute directory redirects (/show/x -> /show/x/) would point at http://
+RUN sed -i '/listen  /i\    absolute_redirect off;' /etc/nginx/conf.d/default.conf
 COPY --from=builder /site/public /usr/share/nginx/html

@@ -1,9 +1,14 @@
 baseURL = 'https://archive.jupiterbroadcasting.com/'
 locale = 'en-us'
 title = 'Jupiter Broadcasting Archive'
+enableRobotsTXT = true
 
 [pagination]
   pagerSize = 12
+
+# nothing new gets published here, and the full home feed was 17 MB
+[services.rss]
+  limit = 100
 
 [module]
   # Shared theme (layouts, assets, fonts, favicons, logos)
@@ -18,6 +23,8 @@ title = 'Jupiter Broadcasting Archive'
   support_url = "https://www.jupiterbroadcasting.com/membership/"
   # Home slider and /show/ list retired shows
   shows_active = false
+  # The <head> RSS link is the archive's own feed, not the network-wide one
+  head_feed = "/index.xml"
   home_subtitle = "The archive of retired Jupiter Broadcasting shows. Current shows live at jupiterbroadcasting.com."
 
 [params.footer.logo]
