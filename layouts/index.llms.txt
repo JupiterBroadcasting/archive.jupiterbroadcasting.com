@@ -11,7 +11,7 @@ Each show has its own `llms.txt` under its path (e.g. `/show/coder-radio/llms.tx
 {{ range (site.GetPage "/show").Pages.ByTitle }}- [{{ trim .Title " " }}]({{ .Permalink }}llms.txt): {{ len (where .Pages "Type" "episode") }} episodes.{{ with site.GetPage (printf "/show/%s/subscribe" .Params.show) }}{{ with .Params.rss }} [RSS]({{ . }}){{ end }}{{ end }} {{ .Description }}
 {{ end }}
 ## Site
-{{ range $path := slice "/hosts" "/guests" }}
+{{ range $path := slice "/people" "/hosts" "/guests" }}
 {{- with site.GetPage $path }}
 - [{{ trim .Title " " }}]({{ .Permalink }}index.md){{ with .Description }}: {{ . }}{{ end }}
 {{- end }}

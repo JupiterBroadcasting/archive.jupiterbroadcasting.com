@@ -9,7 +9,7 @@ Coder Radio, Linux Action News, Self-Hosted, Unfilter, and 21 more. Current show
 | Piece | Where it comes from |
 |---|---|
 | Layouts, CSS/JS, fonts, favicons, logos | [jb-hugo-theme](https://github.com/JupiterBroadcasting/jb-hugo-theme), a Hugo Module (pinned in `go.mod`) |
-| Shows, episodes, show art, sponsors they mention | This repo (`content/show/`, `static/images/shows/`, `content/sponsors/`) |
+| Shows, episodes, show art, sponsors they mention | This repo (`content/show/`, `static/images/shows/`, `data/sponsors/`) |
 | People pages and avatars | This repo (`content/people/`, `static/images/{people,hosts,guests}`), copied from the main site |
 
 Differences from the main site are params in `config.toml`: `shows_active = false` (home slider and `/show/` list

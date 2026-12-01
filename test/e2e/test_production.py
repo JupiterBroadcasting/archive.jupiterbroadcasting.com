@@ -83,10 +83,19 @@ def test_home_feed_is_limited(api_request_context: APIRequestContext):
     assert 0 < len(items) <= 100, f"{len(items)} items"
 
 
-def test_garbled_episode_link_removed(api_request_context: APIRequestContext):
-    text = _text(api_request_context, "/show/coder-radio/21/")
-    assert "Surface released" in text
-    assert "146397/home-assistant" not in text
+def test_removed_links_stay_restored():
+    """
+    Links are never removed: a dead one gets a web.archive.org copy, or stays as it was
+    """
+    expected = {
+        "coder-radio/0021.md": "[Surface released](https://web.archive.org/web/",
+        "rover-log/0001.md": "http://bit.ly/jbroadtrip",
+        "bsd-now/0331.md": "bsd-0331.mp4",
+        "linux-action-show/0095.md": "http://blip.tv/file/get/Jupiterbroadcasting-RETROASUSNukesNetbookLinuxS10e05791.mp4",
+        "unfilter/0059.md": 'http://www.youtube.com/watch?v=9Gla0kEKhp8',
+    }
+    missing = [f for f, link in expected.items() if link not in (CONTENT_SHOW / f).read_text()]
+    assert not missing, missing
 
 
 def test_docker_build_ignores_local_hugo_output():
