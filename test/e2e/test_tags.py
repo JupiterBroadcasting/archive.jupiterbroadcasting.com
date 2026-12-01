@@ -14,7 +14,6 @@ HOST = r"(?:https?://[^/\"]+)?"
 EMOJI_SLUGS = Path(__file__).parents[2] / "data" / "emoji_slugs.toml"
 SLUGS: dict[str, str] = tomllib.loads(EMOJI_SLUGS.read_text())
 
-HASH = mark.xfail(reason="partials/episode/tags.html leaves '#' unescaped, so the link ends at a URL fragment")
 # (id, tag, episode carrying it, marks for the link from that episode page); episodes are in EXTRA_EPISODES
 CASES: list[tuple[str, str, str, list]] = [
     ("space", "coder radio", "/show/coder-radio/451/", []),
@@ -23,8 +22,8 @@ CASES: list[tuple[str, str, str, list]] = [
     ("plus", "disney+ drm", "/show/linux-action-news/129/", []),
     ("dot", "ruby vs. c++", "/show/coder-radio/451/", []),
     ("curly-quote", "epic\u2019s appeal", "/show/coder-radio/451/", []),
-    ("hash-leading", "#freefortnite", "/show/coder-radio/451/", [HASH]),
-    ("hash-trailing", "c#", "/show/coder-radio/343/", [HASH]),
+    ("hash-leading", "#freefortnite", "/show/coder-radio/451/", []),
+    ("hash-trailing", "c#", "/show/coder-radio/343/", []),
     ("emoji-only", "🦒", "/show/office-hours/24/", []),
 ]
 
