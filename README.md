@@ -78,7 +78,8 @@ CI (`.github/workflows/e2e.yml`) runs the suite against the production nginx con
 - Render reports each deploy to GitHub as a deployment in the `develop - jb-archive` environment. Don't delete GitHub
   environments: Render may not recreate them, and deploys then stop showing on the repo.
 - The theme pin is updated by hand, in a PR into `develop`: run
-  `hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@<commit>`, then `hugo mod tidy`.
+  `hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@<release>` (a tag such as `v1.0.0`), then `hugo mod tidy`.
+  Release the theme first (GitHub release on theme `main`), then bump this pin.
 - The theme pin in a release is the exact commit previewed on `develop`.
 
 ## Production (not set up yet)
