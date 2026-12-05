@@ -21,18 +21,13 @@ def _las(*numbers):
     return {f"linux-action-show/{n:04d}.md" for n in numbers}
 
 
-# the original publisher's own ellipsis: YouTube or the feed ends the same way
-AUTHORED_ELLIPSIS = {"bsd-now/0101.md", "tech-talk-today/0267.md"} | _las(355)
+# the original publisher's own ellipsis: YouTube and the original post end the same way
+AUTHORED_ELLIPSIS = {"bsd-now/0101.md"} | _las(355)
 # no surviving copy of the full text was found
-UNRECOVERED_ELLIPSIS = _las(11, 20, 21, 22, 34, 36, 38, 40, 41, 47, 48, 51, 58)
+UNRECOVERED_ELLIPSIS = _las(47, 48, 51, 58)
 # at a length cap without closing punctuation; no source continues the stored ending
-UNVERIFIED_AT_CAP = (
-    _las(97, 99, 100, 352, 359)
-    | {"coder-radio/0131.md", "coder-radio/0267.md", "jupiter-at-nite/0007.md", "scibyte/0126.md"}
-    | {"stoked/0129.md", "stoked/0136.md", "techsnap/0071.md"}
-)
-# the original post is only feed links and show-note links, so there is no summary to restore
-UNRECOVERED_JUNK = {"unfilter/0212.md"}
+UNVERIFIED_AT_CAP = set()
+UNRECOVERED_JUNK = set()
 
 
 def _descriptions():
