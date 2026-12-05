@@ -36,6 +36,6 @@ def test_native_audio_player_plays_archive_org_audio(page: Page):
 
 
 def test_no_player_or_mp3_link_without_media(page: Page):
-    page.goto("/show/beer-is-tasty/1/")
+    page.goto("/show/computer-action-show/4/")
     expect(page.locator("#pv-embed-player, .episode-player")).to_have_count(0)
     expect(page.locator(".download-links").get_by_role("link", name="MP3", exact=True)).to_have_count(0)
